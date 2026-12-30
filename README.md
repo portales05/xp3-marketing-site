@@ -9,6 +9,7 @@ Sitio web estático de [xp3.com.mx](https://xp3.com.mx) — hub digital de marke
 - `aviso-de-privacidad.html` — página standalone con el aviso de privacidad (LFPDPPP)
 - `assets/` — logos transparentes (XP3, Artool, Hootsuite × Talkwalker)
 - `api/chat.js` — referencia del handler del chat (el deploy real va en el repo `xp3-agent` en Railway)
+- `ihlia/` — sitio de ihlia para `ihlia.xp3.com.mx` (proyecto aparte en Cloudflare Pages, directorio de salida `ihlia`)
 - `robots.txt`, `llms.txt`, `sitemap.xml` — SEO + indexación de bots de IA
 
 ## Deploy

@@ -1,0 +1,879 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#0A0B0C" />
+
+<!-- Favicon: hilo dorado -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230B0B0D'/%3E%3Cpath d='M5 22 C9 10 13 10 16 16 S23 22 27 10' fill='none' stroke='%23D9A83E' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E" />
+
+<title>ihlia — El hilo de tus conversaciones · Plataforma de atención y ventas por WhatsApp</title>
+<meta name="description" content="ihlia une inbox de equipo, agente de IA, catálogo, campañas y atribución de origen en una sola plataforma de WhatsApp. Sabe qué anuncio trajo cada conversación — y cada venta. Corre directo sobre la Cloud API de Meta, sin intermediarios. Una solución de XP3 Hub Marketing Digital." />
+<meta name="keywords" content="plataforma WhatsApp para negocios, CRM WhatsApp México, inbox compartido WhatsApp, agente IA WhatsApp, atribución anuncios WhatsApp, WhatsApp Cloud API, Click to WhatsApp, ihlia, XP3" />
+<meta name="author" content="XP3 Hub Marketing Digital" />
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+<!-- Copia para ihlia.xp3.com.mx: para Google el sitio principal sigue siendo ihlia.com.mx -->
+<link rel="canonical" href="https://www.ihlia.com.mx/" />
+
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="es_MX" />
+<meta property="og:site_name" content="ihlia" />
+<meta property="og:title" content="ihlia — El hilo de tus conversaciones" />
+<meta property="og:description" content="Inbox + IA + catálogo + campañas + atribución en una sola plataforma de WhatsApp. Sabe qué anuncio trajo cada venta. Una solución de XP3." />
+<meta property="og:url" content="https://ihlia.xp3.com.mx/" />
+<meta property="og:image" content="https://ihlia.xp3.com.mx/og-image.jpg" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "ihlia",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web, iOS (PWA), Android (PWA)",
+  "description": "Plataforma de atención, ventas y marketing por WhatsApp: inbox de equipo, agente de IA, notas de voz con transcripción, catálogo, campañas, formularios nativos y atribución de origen que conecta cada conversación con el anuncio que la generó, hasta la venta.",
+  "publisher": {
+    "@type": "Organization",
+    "name": "XP3 Hub Marketing Digital",
+    "url": "https://www.xp3.com.mx/"
+  },
+  "areaServed": ["MX", "LATAM"],
+  "inLanguage": "es-MX"
+}
+</script>
+
+<style>
+  :root{
+    --bg:#0A0B0C;
+    --bg-elev:#101214;
+    --bg-card:#14171A;
+    --line:#252B31;
+    --line-soft:#191E23;
+    --ink:#F1F3F4;
+    --ink-mute:#96A0A7;
+    --ink-faint:#57616A;
+    --accent:#00E5FF;          /* cian · marca, acción, máquina */
+    --accent-bright:#7DF3FF;
+    --accent-dim:#0090A8;
+    --accent-glow:rgba(0,229,255,.10);
+    --oro:#D9A83E;             /* oro · solo VALOR: hilo, venta, precio, persona */
+    --oro-bright:#F1D386;
+    --oro-dim:#8A6E2F;
+    --oro-glow:rgba(217,168,62,.14);
+    --plata:#C7CCD4;
+    --plata-dim:#7C828C;
+    --jade:#7DF3FF;            /* estados "en vivo" → cian brillante */
+    --serif:"Fraunces","Times New Roman",serif;
+    --sans:"DM Sans",-apple-system,system-ui,sans-serif;
+    --mono:"JetBrains Mono",ui-monospace,"SF Mono",monospace;
+    --maxw:1240px;
+    --pad:clamp(20px,4vw,56px);
+    --ease:cubic-bezier(.2,.7,.2,1);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);color:var(--ink);
+    font-family:var(--sans);font-size:16px;line-height:1.6;font-weight:300;
+    -webkit-font-smoothing:antialiased;overflow-x:hidden;
+  }
+  ::selection{background:var(--accent);color:var(--bg)}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding-left:var(--pad);padding-right:var(--pad)}
+
+  /* ---------- utilidades tipográficas ---------- */
+  .eyebrow{
+    font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--accent);display:flex;align-items:center;gap:10px;margin-bottom:18px;
+  }
+  .eyebrow::before{content:"";width:26px;height:1px;background:var(--accent-dim);flex-shrink:0}
+  h2{
+    font-family:var(--serif);font-weight:500;font-size:clamp(30px,4.4vw,50px);
+    line-height:1.06;letter-spacing:-.01em;margin-bottom:20px;
+  }
+  h2 em{font-style:italic;color:var(--accent-bright)}
+  .lede{font-size:clamp(16px,1.6vw,19px);color:var(--ink-mute);max-width:640px}
+  .lede b{color:var(--ink);font-weight:500}
+  section{padding:clamp(72px,10vw,130px) 0;position:relative}
+
+  /* reveal on scroll */
+  .rv{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+  .rv.on{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){
+    .rv{opacity:1;transform:none;transition:none}
+    html{scroll-behavior:auto}
+    *{animation:none!important;transition:none!important}
+  }
+
+  /* ---------- nav ---------- */
+  header.nav{
+    position:sticky;top:0;z-index:60;
+    background:rgba(11,11,13,.86);backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line-soft);
+  }
+  .nav-inner{
+    max-width:var(--maxw);margin:0 auto;padding:0 var(--pad);
+    height:66px;display:flex;align-items:center;gap:28px;
+  }
+  .nav-logo img{height:30px;width:auto}
+  .nav-xp3{
+    font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--ink-faint);border-left:1px solid var(--line);padding-left:14px;line-height:1.4;
+  }
+  .nav-links{display:flex;gap:26px;margin-left:auto;font-size:14px;color:var(--ink-mute)}
+  .nav-links a{transition:color .2s}
+  .nav-links a:hover{color:var(--accent-bright)}
+  .nav-cta{
+    font-size:14px;font-weight:500;color:var(--bg);background:var(--accent);
+    padding:9px 18px;border-radius:999px;transition:background .2s;white-space:nowrap;
+  }
+  .nav-cta:hover{background:var(--accent-bright)}
+  @media(max-width:860px){.nav-links{display:none}.nav-xp3{display:none}}
+
+  /* ---------- hero ---------- */
+  .hero{padding:clamp(64px,9vw,120px) 0 clamp(40px,6vw,80px);overflow:visible}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(32px,5vw,72px);align-items:center}
+  @media(max-width:960px){.hero-grid{grid-template-columns:1fr}}
+  .hero h1{
+    font-family:var(--serif);font-weight:500;
+    font-size:clamp(42px,6.4vw,76px);line-height:1.02;letter-spacing:-.015em;margin:22px 0 24px;
+  }
+  .hero h1 .hilo-word{
+    font-style:italic;
+    background:linear-gradient(100deg,var(--oro-dim),var(--oro-bright) 45%,var(--oro));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero .lede{margin-bottom:34px}
+  .hero-logo{height:clamp(52px,6vw,72px);width:auto;}
+  .hero-ctas{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;border-radius:999px;
+    font-size:15px;font-weight:500;padding:13px 26px;transition:all .2s var(--ease);
+  }
+  .btn-gold{background:var(--accent);color:var(--bg)}
+  .btn-gold:hover{background:var(--accent-bright);transform:translateY(-1px)}
+  .btn-ghost{border:1px solid var(--line);color:var(--ink-mute)}
+  .btn-ghost:hover{border-color:var(--accent-dim);color:var(--ink)}
+  .hero-meta{
+    margin-top:34px;display:flex;gap:22px;flex-wrap:wrap;
+    font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--ink-faint);
+  }
+  .hero-meta span b{color:var(--ink-mute);font-weight:500}
+
+  /* constelación de hilos: conversaciones conectándose */
+  .hero{overflow:hidden}
+  #hilosCanvas{
+    position:absolute;inset:0;width:100%;height:100%;
+    pointer-events:none;z-index:0;opacity:.6;
+  }
+  .hero .wrap{position:relative;z-index:1}
+  @keyframes draw{to{stroke-dashoffset:0}}
+
+  /* ---------- teléfono / chat mockup ---------- */
+  .phone{
+    width:min(360px,100%);margin:0 auto;background:var(--bg-elev);
+    border:1px solid var(--line);border-radius:26px;padding:14px;
+    box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 1px rgba(217,168,62,.06),0 0 90px var(--accent-glow);
+    position:relative;
+  }
+  .phone-top{display:flex;align-items:center;gap:10px;padding:6px 6px 12px;border-bottom:1px solid var(--line-soft)}
+  .phone-ava{
+    width:34px;height:34px;border-radius:50%;flex-shrink:0;
+    background:var(--oro);
+    display:flex;align-items:center;justify-content:center;font-weight:600;font-size:13px;color:var(--bg);
+  }
+  .phone-name{font-size:14px;font-weight:500;line-height:1.2}
+  .phone-org{font-family:var(--mono);font-size:9.5px;color:var(--jade);letter-spacing:.08em}
+  .phone-window{
+    margin-left:auto;font-family:var(--mono);font-size:9px;color:var(--ink-faint);
+    border:1px solid var(--line-soft);border-radius:5px;padding:3px 7px;text-align:right;line-height:1.5;
+  }
+  .phone-window b{color:var(--jade);font-weight:500}
+  .chat{padding:14px 4px 4px;display:flex;flex-direction:column;gap:9px;font-size:13px}
+  .chip-origen{
+    align-self:center;font-family:var(--mono);font-size:9px;letter-spacing:.08em;
+    color:var(--accent);border:1px dashed var(--accent-dim);border-radius:999px;padding:4px 12px;
+    background:var(--accent-glow);
+  }
+  .bub{max-width:82%;padding:9px 13px;border-radius:12px;line-height:1.45}
+  .bub.in{background:#1E1C22;align-self:flex-start;border-bottom-left-radius:4px}
+  .bub.out{background:#22301F;align-self:flex-end;border-bottom-right-radius:4px}
+  .bub .who{
+    display:block;font-family:var(--mono);font-size:8.5px;letter-spacing:.08em;
+    text-transform:uppercase;margin-bottom:3px;color:var(--accent);
+  }
+  .bub.voice{display:flex;align-items:center;gap:9px;min-width:200px}
+  .voice-play{
+    width:26px;height:26px;border-radius:50%;background:var(--accent);flex-shrink:0;
+    display:flex;align-items:center;justify-content:center;color:var(--bg);font-size:10px;
+  }
+  .voice-wave{display:flex;align-items:center;gap:2px;flex:1}
+  .voice-wave i{width:2.5px;background:var(--ink-faint);border-radius:2px;display:block}
+  .voice-trans{font-size:10.5px;color:var(--ink-mute);font-style:italic;margin-top:4px}
+  .prod-card{
+    align-self:flex-end;max-width:82%;background:#22301F;border:1px solid var(--oro-dim);
+    border-radius:12px;overflow:hidden;
+  }
+  .prod-img{
+    height:86px;background:linear-gradient(135deg,#3c2f22,#6b4a2a 55%,#8A6E2F);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .prod-img svg{opacity:.9}
+  .prod-body{padding:9px 12px}
+  .prod-code{font-family:var(--mono);font-size:8.5px;color:var(--accent);letter-spacing:.06em}
+  .prod-name{font-size:12px;margin:2px 0}
+  .prod-price{font-family:var(--serif);font-size:17px;color:var(--oro-bright)}
+  .sale-tag{
+    align-self:center;margin-top:4px;font-family:var(--mono);font-size:9px;letter-spacing:.1em;
+    color:var(--bg);background:var(--oro);border-radius:999px;padding:5px 14px;font-weight:500;
+  }
+
+  /* ---------- strip ticker ---------- */
+  .strip{
+    border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);
+    padding:16px 0;overflow:hidden;background:var(--bg-elev);
+  }
+  .ticker{display:flex;gap:0;white-space:nowrap;animation:tick 36s linear infinite;width:max-content}
+  @keyframes tick{to{transform:translateX(-50%)}}
+  .ticker span{
+    font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--ink-faint);padding:0 26px;position:relative;
+  }
+  .ticker span::after{content:"·";position:absolute;right:-4px;color:var(--accent-dim)}
+
+  /* ---------- problema ---------- */
+  .dolores{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:0;row-gap:34px;margin-top:56px}
+  .dolor{padding:4px 26px;border-left:1px dashed var(--oro-dim)}
+  .dolor:first-child{border-left:none;padding-left:0}
+  @media(max-width:700px){
+    .dolores{grid-template-columns:1fr;row-gap:0}
+    .dolor{border-left:none;border-top:1px dashed var(--oro-dim);padding:22px 0}
+    .dolor:first-child{border-top:none;padding-top:0}
+  }
+  .dolor .k{font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--ink-faint);text-transform:uppercase;display:block;margin-bottom:12px}
+  .dolor h3{font-size:16px;font-weight:500;margin-bottom:8px;color:var(--ink)}
+  .dolor p{font-size:13.5px;color:var(--ink-mute);line-height:1.55}
+
+  /* ---------- hilo / atribución (firma) ---------- */
+  #hilo{background:var(--bg-elev);border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft)}
+  .hilo-diagram{margin:64px 0 44px;position:relative}
+  .hilo-nodes{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,3vw,40px);position:relative;z-index:1}
+  @media(max-width:760px){.hilo-nodes{grid-template-columns:1fr;gap:44px}}
+  .node{
+    background:var(--bg-card);border:1px dashed var(--oro-dim);border-radius:14px;padding:24px;
+    position:relative;transition:border-color .3s,box-shadow .3s;
+  }
+  .node:hover{border-color:var(--oro);box-shadow:0 0 50px var(--oro-glow)}
+  .node .n-tag{
+    font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--accent);display:inline-block;border:1px solid var(--accent-dim);
+    border-radius:5px;padding:3px 9px;margin-bottom:16px;background:var(--accent-glow);
+  }
+  .node h3{font-family:var(--serif);font-size:23px;font-weight:500;margin-bottom:8px}
+  .node p{font-size:14px;color:var(--ink-mute)}
+  .node .n-detail{
+    margin-top:16px;padding-top:14px;border-top:1px dashed var(--line);
+    font-family:var(--mono);font-size:10.5px;color:var(--ink-faint);line-height:1.7;
+  }
+  .node .n-detail b{color:var(--accent);font-weight:500}
+  .hilo-svg{position:absolute;inset:0;z-index:0;pointer-events:none}
+  .hilo-svg path{
+    stroke:var(--oro);stroke-width:1.4;fill:none;opacity:.55;
+    stroke-dasharray:6 7;animation:march 1.2s linear infinite;
+  }
+  @keyframes march{to{stroke-dashoffset:-13}}
+  @media(max-width:760px){.hilo-svg{display:none}}
+  .origen-tabla{
+    margin-top:56px;background:var(--bg-card);border:1px solid var(--line);border-radius:14px;
+    overflow:hidden;font-family:var(--mono);font-size:12px;
+  }
+  .origen-tabla .tt{
+    padding:13px 22px;border-bottom:1px solid var(--line-soft);color:var(--ink-faint);
+    font-size:10px;letter-spacing:.14em;text-transform:uppercase;display:flex;justify-content:space-between;
+  }
+  .origen-tabla .tt b{color:var(--jade);font-weight:500}
+  .origen-row{
+    display:grid;grid-template-columns:1.6fr 1fr 1fr 1.2fr;gap:12px;
+    padding:13px 22px;border-bottom:1px solid var(--line-soft);color:var(--ink-mute);align-items:center;
+  }
+  .origen-row:last-child{border-bottom:none}
+  .origen-row.head{color:var(--ink-faint);font-size:10px;letter-spacing:.1em;text-transform:uppercase}
+  .origen-row .src{color:var(--ink)}
+  .origen-row .src i{
+    font-style:normal;display:inline-block;width:8px;height:8px;border-radius:2px;
+    margin-right:9px;vertical-align:baseline;
+  }
+  .origen-row .gold-val{color:var(--oro-bright)}
+  @media(max-width:640px){.origen-row{grid-template-columns:1.4fr 1fr 1fr;font-size:11px}.origen-row div:nth-child(3){display:none}.origen-row.head div:nth-child(3){display:none}}
+
+  /* ---------- capacidades ---------- */
+  .caps{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-top:56px}
+  .cap{
+    background:var(--bg-card);border:1px solid var(--line-soft);border-radius:14px;padding:26px;
+    transition:border-color .3s,transform .3s var(--ease);
+  }
+  .cap:hover{border-color:var(--oro);transform:translateY(-3px);box-shadow:0 0 40px var(--oro-glow)}
+  .cap .c-tag{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:14px;display:block}
+  .cap h3{font-size:17px;font-weight:500;margin-bottom:8px}
+  .cap p{font-size:14px;color:var(--ink-mute)}
+  .cap .flag{
+    display:inline-block;margin-top:14px;font-family:var(--mono);font-size:9px;letter-spacing:.1em;
+    color:var(--plata-dim);border:1px solid var(--line);border-radius:4px;padding:2px 8px;text-transform:uppercase;
+  }
+
+  /* ---------- recorrido ---------- */
+  #recorrido .paso{
+    display:grid;grid-template-columns:82px 1fr;gap:clamp(18px,3vw,40px);
+    padding:30px 0;border-top:1px solid var(--line-soft);align-items:start;
+  }
+  #recorrido .paso:last-of-type{border-bottom:1px solid var(--line-soft)}
+  .paso .num{
+    font-family:var(--serif);font-style:italic;font-size:34px;color:var(--accent-dim);line-height:1;padding-top:2px;
+  }
+  .paso h3{font-size:18px;font-weight:500;margin-bottom:6px}
+  .paso h3 .mono-note{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--accent);margin-left:10px;text-transform:uppercase}
+  .paso p{font-size:15px;color:var(--ink-mute);max-width:720px}
+
+  /* ---------- humano + IA ---------- */
+  #dual{background:var(--bg-elev);border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft)}
+  .dual-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-top:56px}
+  @media(max-width:760px){.dual-grid{grid-template-columns:1fr}}
+  .dual-col{background:var(--bg-card);padding:clamp(28px,4vw,48px)}
+  .dual-col .d-tag{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:20px;display:block}
+  .dual-col.ia .d-tag{color:var(--accent)}
+  .dual-col.humano .d-tag{color:var(--plata)}
+  .dual-col h3{font-family:var(--serif);font-size:clamp(24px,2.6vw,32px);font-weight:500;margin-bottom:14px}
+  .dual-col.ia h3{color:var(--accent-bright)}
+  .dual-col.humano h3{color:var(--oro-bright)}
+  .dual-col p{font-size:15px;color:var(--ink-mute);margin-bottom:16px}
+  .dual-col ul{list-style:none}
+  .dual-col li{
+    padding:10px 0 10px 24px;position:relative;font-size:14px;color:var(--ink-mute);
+    border-top:1px solid var(--line-soft);
+  }
+  .dual-col li::before{content:"—";position:absolute;left:0;color:var(--accent-dim)}
+  .dual-col.humano li::before{color:var(--plata-dim)}
+  .dual-col li b{color:var(--ink);font-weight:500}
+  .modes{
+    margin-top:44px;display:flex;gap:12px;flex-wrap:wrap;justify-content:center;
+  }
+  .mode{
+    font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+    border:1px solid var(--line);border-radius:999px;padding:9px 20px;color:var(--ink-mute);
+  }
+  .mode b{color:var(--accent);font-weight:500}
+
+  /* ---------- para quién ---------- */
+  .verticales{display:flex;gap:12px;flex-wrap:wrap;margin-top:44px}
+  .vert{
+    border:1px solid var(--line);border-radius:999px;padding:11px 22px;font-size:14px;color:var(--ink-mute);
+    transition:all .25s;
+  }
+  .vert:hover{border-color:var(--accent-dim);color:var(--accent-bright);background:var(--accent-glow)}
+  .icp{
+    margin-top:44px;background:var(--bg-card);border:1px solid var(--line-soft);border-left:2px solid var(--accent);
+    border-radius:0 12px 12px 0;padding:26px 30px;font-size:15px;color:var(--ink-mute);max-width:760px;
+  }
+  .icp b{color:var(--ink);font-weight:500}
+
+  /* ---------- por qué ihlia ---------- */
+  .porque{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin-top:52px}
+  .pq{
+    display:flex;gap:16px;align-items:start;background:var(--bg-card);
+    border:1px solid var(--line-soft);border-radius:12px;padding:22px 24px;
+  }
+  .pq .tick{
+    width:22px;height:22px;border-radius:50%;flex-shrink:0;margin-top:2px;
+    background:var(--accent-glow);border:1px solid var(--accent-dim);color:var(--accent);
+    display:flex;align-items:center;justify-content:center;font-size:11px;
+  }
+  .pq p{font-size:14px;color:var(--ink-mute)}
+  .pq p b{color:var(--ink);font-weight:500;display:block;margin-bottom:3px}
+
+  /* ---------- FAQ ---------- */
+  .faq{max-width:820px;margin-top:44px}
+  .faq details{border-top:1px solid var(--line-soft)}
+  .faq details:last-child{border-bottom:1px solid var(--line-soft)}
+  .faq summary{
+    cursor:pointer;list-style:none;padding:22px 40px 22px 0;font-size:16px;font-weight:400;
+    position:relative;color:var(--ink);transition:color .2s;
+  }
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{
+    content:"+";position:absolute;right:6px;top:50%;transform:translateY(-50%);
+    font-family:var(--mono);color:var(--accent-dim);font-size:18px;transition:transform .25s;
+  }
+  .faq details[open] summary::after{transform:translateY(-50%) rotate(45deg);color:var(--accent)}
+  .faq summary:hover{color:var(--accent-bright)}
+  .faq .ans{padding:0 0 24px;font-size:14.5px;color:var(--ink-mute);max-width:700px}
+
+  /* ---------- CTA final ---------- */
+  #contacto{text-align:center;padding-bottom:clamp(90px,12vw,150px)}
+  #contacto .eyebrow{justify-content:center}
+  #contacto .eyebrow::before{display:none}
+  #contacto h2{font-size:clamp(34px,5vw,58px)}
+  #contacto .lede{margin:0 auto 40px}
+  .cta-thread{width:min(420px,80%);margin:0 auto 36px;display:block}
+  .cta-thread path{
+    stroke:url(#goldgrad2);stroke-width:2;fill:none;stroke-linecap:round;
+    stroke-dasharray:900;stroke-dashoffset:900;
+  }
+  .cta-thread.on path{animation:draw 2s var(--ease) forwards}
+
+  /* ---------- footer ---------- */
+  footer{border-top:1px solid var(--line-soft);padding:44px 0;background:var(--bg-elev)}
+  .foot{
+    display:flex;gap:28px;align-items:center;flex-wrap:wrap;
+    font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--ink-faint);
+  }
+  .foot img{height:22px;width:auto;opacity:.9}
+  .foot .sep{color:var(--accent-dim)}
+  .foot a:hover{color:var(--accent-bright)}
+  .foot .right{margin-left:auto;display:flex;gap:20px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <linearGradient id="goldgrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#8A6E2F"/><stop offset=".5" stop-color="#F1D386"/><stop offset="1" stop-color="#D9A83E"/>
+    </linearGradient>
+    <linearGradient id="goldgrad2" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#D9A83E"/><stop offset=".55" stop-color="#F1D386"/><stop offset="1" stop-color="#8A6E2F"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<!-- ============ NAV ============ -->
+<header class="nav">
+  <div class="nav-inner">
+    <a class="nav-logo" href="#"><img src="ihlia_logo_v3_borla_punto_ia.png" alt="ihlia" /></a>
+    <div class="nav-xp3">una solución de<br/>XP3 · Hub Marketing Digital</div>
+    <nav class="nav-links">
+      <a href="#hilo">Atribución</a>
+      <a href="#capacidades">Capacidades</a>
+      <a href="#recorrido">Cómo funciona</a>
+      <a href="#dual">Humano + IA</a>
+      <a href="#preguntas">Preguntas</a>
+    </nav>
+    <a class="nav-cta" href="#contacto">Solicitar demo</a>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <canvas id="hilosCanvas" aria-hidden="true"></canvas>
+  <div class="wrap hero-grid">
+    <div>
+      <img class="hero-logo" src="ihlia_byxp3_op1.png" alt="ihlia by XP3 — inteligencia humana + inteligencia artificial" />
+      <h1>El <span class="hilo-word">hilo</span> de tus conversaciones.</h1>
+      <p class="lede">
+        Todas tus conversaciones con clientes en un solo espacio: tu <b>equipo de ventas</b> más un <b>agente de IA</b>
+        que las mantiene siempre activas — con <b>tu tono</b>, <b>tu catálogo</b> y <b>tu propuesta de valor</b>.
+        Una conversación activa es una venta más cerca.
+      </p>
+      <div class="hero-ctas">
+        <a class="btn btn-gold" href="#contacto">Solicitar una demo →</a>
+        <a class="btn btn-ghost" href="#hilo">Ver el hilo completo</a>
+      </div>
+      <div class="hero-meta">
+        <span><b>WhatsApp Cloud API</b> directa · sin intermediarios</span>
+        <span><b>MX · LATAM</b></span>
+        <span>App instalable <b>iPhone · Android</b></span>
+      </div>
+    </div>
+
+    <!-- mockup de conversación -->
+    <div class="phone rv" aria-label="Ejemplo de conversación en ihlia">
+      <div class="phone-top">
+        <div class="phone-ava">MR</div>
+        <div>
+          <div class="phone-name">Mariana Ríos</div>
+          <div class="phone-org">● en línea · WhatsApp</div>
+        </div>
+        <div class="phone-window">ventana 24h<br/><b>23h 42m</b></div>
+      </div>
+      <div class="chat">
+        <div class="chip-origen">origen · anuncio_fb → Anillo Rubí</div>
+        <div class="bub in">Hola, vi el anillo de rubí en su anuncio de Instagram 😍 ¿me dan más información?</div>
+        <div class="bub in voice">
+          <div class="voice-play">▶</div>
+          <div class="voice-wave" aria-hidden="true">
+            <i style="height:6px"></i><i style="height:12px"></i><i style="height:18px"></i><i style="height:9px"></i><i style="height:15px"></i><i style="height:7px"></i><i style="height:13px"></i><i style="height:17px"></i><i style="height:8px"></i><i style="height:12px"></i><i style="height:5px"></i><i style="height:14px"></i><i style="height:10px"></i>
+          </div>
+          <span style="font-family:var(--mono);font-size:9px;color:var(--ink-faint)">0:07</span>
+        </div>
+        <div class="voice-trans" style="align-self:flex-start;max-width:82%">↳ transcripción: "…y si lo tienen en talla 6, ¿me lo apartan?"</div>
+        <div class="bub out"><span class="who">agente ihlia · auto</span>¡Hola Mariana! Claro que sí — es justo esta pieza. Sí la tenemos en talla 6 y con gusto te la apartamos: 💍</div>
+        <div class="prod-card">
+          <div class="prod-img">
+            <svg width="52" height="52" viewBox="0 0 52 52" fill="none"><circle cx="26" cy="30" r="15" stroke="#F1D386" stroke-width="2"/><polygon points="26,4 33,11 26,20 19,11" fill="#c41e3a" stroke="#F1D386" stroke-width="1.2"/></svg>
+          </div>
+          <div class="prod-body">
+            <div class="prod-code">AH2-PC12-RUB</div>
+            <div class="prod-name">Anillo oro rosa 14k con Rubí</div>
+            <div class="prod-price">$13,040.00</div>
+          </div>
+        </div>
+        <div class="sale-tag">✓ VENTA · $13,040 · ATRIBUIDA AL ANUNCIO</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STRIP ============ -->
+<div class="strip" aria-hidden="true">
+  <div class="ticker">
+    <span>Inbox de equipo</span><span>Agente de IA</span><span>Notas de voz + transcripción</span><span>Catálogo y fichas</span><span>Campañas</span><span>Plantillas</span><span>Formularios nativos</span><span>Atribución de origen</span><span>Dashboard por canal</span><span>App instalable</span>
+    <span>Inbox de equipo</span><span>Agente de IA</span><span>Notas de voz + transcripción</span><span>Catálogo y fichas</span><span>Campañas</span><span>Plantillas</span><span>Formularios nativos</span><span>Atribución de origen</span><span>Dashboard por canal</span><span>App instalable</span>
+  </div>
+</div>
+
+<!-- ============ PROBLEMA ============ -->
+<section id="problema">
+  <div class="wrap">
+    <div class="rv">
+      <div class="eyebrow">El punto de partida</div>
+      <h2>Vender por WhatsApp funciona.<br/>Hacerlo desde celulares sueltos, sin centro, <em>no</em>.</h2>
+      <p class="lede">Miles de negocios en LATAM ya venden conversando — desde muchos teléfonos, sin un lugar que concentre lo que ahí sucede. Los dolores se repiten:</p>
+    </div>
+    <div class="dolores rv">
+      <div class="dolor"><span class="k">Los teléfonos</span><h3>Muchos celulares, ningún control</h3><p>Varios números y varias personas vendiendo a la vez, sin nada centralizado: nadie sabe qué se ha hablado ni con quién.</p></div>
+      <div class="dolor"><span class="k">La memoria</span><h3>Cada chat arranca de cero</h3><p>Nadie sabe qué se habló antes ni qué se le ofreció al cliente.</p></div>
+      <div class="dolor"><span class="k">El anuncio</span><h3>Marketing a ciegas</h3><p>Se invierte en Meta, pero nadie sabe qué anuncio trajo qué venta.</p></div>
+      <div class="dolor"><span class="k">El tiempo</span><h3>Responder a mano no escala</h3><p>La atención se vuelve lenta justo cuando más clientes llegan.</p></div>
+      <div class="dolor"><span class="k">Las herramientas</span><h3>Todo disperso</h3><p>Catálogo por un lado, campañas por otro, el CRM por otro más.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HILO / ATRIBUCIÓN (firma) ============ -->
+<section id="hilo">
+  <div class="wrap">
+    <div class="rv">
+      <div class="eyebrow">Trazabilidad · el diferenciador</div>
+      <h2>Desenreda el hilo:<br/><em>anuncio → conversación → venta.</em></h2>
+      <p class="lede">
+        La mayoría de las herramientas de WhatsApp atienden y disparan campañas, pero no te dicen
+        <b>qué funciona, cuándo y con quién funcionó</b>. ihlia toma el hilo de cada conversación desde su origen
+        y te muestra cómo se desenvuelve, paso a paso, hasta el resultado.
+      </p>
+    </div>
+
+    <div class="hilo-diagram rv">
+      <svg class="hilo-svg" viewBox="0 0 1200 260" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M 200 200 C 330 240, 420 60, 600 110 C 780 160, 860 240, 1000 90" />
+      </svg>
+      <div class="hilo-nodes">
+        <div class="node">
+          <span class="n-tag">01 · Anuncio</span>
+          <h3>Detecta el clic</h3>
+          <p>Cada conversación que llega por Click-to-WhatsApp trae su referral: qué anuncio, qué pieza, qué campaña.</p>
+          <div class="n-detail">fuente · <b>anuncio_fb</b><br/>ad_id · 1207384…<br/>pieza · Anillo Rubí AH2-PC12</div>
+        </div>
+        <div class="node">
+          <span class="n-tag">02 · Conversación</span>
+          <h3>Abre con contexto</h3>
+          <p>El agente de IA recibe el origen inyectado y arranca mostrando justo lo que el cliente vio en el anuncio.</p>
+          <div class="n-detail">agente · <b>tono de tu marca</b><br/>mapa anuncio → producto<br/>modos · auto / borrador / humano</div>
+        </div>
+        <div class="node">
+          <span class="n-tag">03 · Venta</span>
+          <h3>Cierra el ciclo</h3>
+          <p>Al concretarse, la venta y su monto se suman al canal de origen. El dashboard responde la pregunta que nadie responde.</p>
+          <div class="n-detail">resultado · <b>venta</b> · $13,040<br/>atribución · first-touch + last-touch<br/>bitácora de toques completa</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="origen-tabla rv" role="table" aria-label="Ejemplo de dashboard por origen">
+      <div class="tt"><span>dashboard · por origen</span><span><b>●</b> datos en vivo</span></div>
+      <div class="origen-row head"><div>Origen</div><div>Convers.</div><div>Conversión</div><div>Ventas</div></div>
+      <div class="origen-row"><div class="src"><i style="background:var(--oro)"></i>anuncio_fb</div><div>128</div><div>22%</div><div class="gold-val">$412,300</div></div>
+      <div class="origen-row"><div class="src"><i style="background:var(--accent)"></i>campaña_wa</div><div>86</div><div>17%</div><div class="gold-val">$198,540</div></div>
+      <div class="origen-row"><div class="src"><i style="background:var(--plata-dim)"></i>orgánico</div><div>64</div><div>11%</div><div>$74,120</div></div>
+      <div class="origen-row"><div class="src"><i style="background:var(--ink-faint)"></i>reactivado</div><div>41</div><div>19%</div><div>$96,880</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CAPACIDADES ============ -->
+<section id="capacidades">
+  <div class="wrap">
+    <div class="rv">
+      <div class="eyebrow">Capacidades</div>
+      <h2>Todo lo que hoy tienes disperso,<br/>en <em>una sola plataforma</em>.</h2>
+      <p class="lede">ihlia <b>articula y centraliza</b> tu operación conversacional: siempre sabes <b>qué pasó en cada chat</b> y te permite <b>visualizar</b> qué funcionó, qué no — y con quién.</p>
+    </div>
+    <div class="caps">
+      <div class="cap rv"><span class="c-tag">Inbox de equipo</span><h3>Todas las conversaciones, todo el equipo</h3><p>Bandeja compartida con búsqueda global, hilos, estados, resultados, etiquetas, monto de venta y la ventana de 24 h visible en cada chat.</p><span class="flag">roles · admin / operador / viewer</span></div>
+      <div class="cap rv"><span class="c-tag">Agente de IA</span><h3>Atiende con el tono de tu marca</h3><p>Responde con contexto real: de dónde viene el cliente, su historial y la pieza anunciada. Escala a humano solo cuando hace falta.</p><span class="flag">auto · borrador · humano</span></div>
+      <div class="cap rv"><span class="c-tag">Notas de voz</span><h3>La IA también escucha</h3><p>Recibe audios, los transcribe automáticamente y el agente los entiende. Tu operador también envía notas de voz reales desde la plataforma.</p><span class="flag">transcripción en español</span></div>
+      <div class="cap rv"><span class="c-tag">Catálogo</span><h3>Fichas de producto en el chat</h3><p>Catálogo sincronizable con Meta Commerce o importable por CSV. Imagen, código, nombre y precio enviados con un clic.</p><span class="flag">venta dentro de la conversación</span></div>
+      <div class="cap rv"><span class="c-tag">Campañas</span><h3>Mensajería saliente que sí llega</h3><p>Plantillas ricas (imagen, video, variables, botones) a listas por CSV o a tu base de clientes con filtros, con historial de entrega.</p><span class="flag">respeta las reglas de Meta</span></div>
+      <div class="cap rv"><span class="c-tag">Plantillas</span><h3>Créalas sin salir de ihlia</h3><p>Constructor guiado con vista previa estilo WhatsApp y envío a revisión de Meta desde la plataforma. Búsqueda, archivo y gestión.</p><span class="flag">aprobación de Meta integrada</span></div>
+      <div class="cap rv"><span class="c-tag">Formularios nativos</span><h3>Encuestas y citas dentro de WhatsApp</h3><p>WhatsApp Flows: el cliente contesta sin salir del chat y sus respuestas caen al inbox como mensajes legibles.</p><span class="flag">encuesta · confirmación de cita</span></div>
+      <div class="cap rv"><span class="c-tag">Insights con IA</span><h3>Resumen y siguiente paso</h3><p>Por conversación, un resumen y una recomendación comercial bajo demanda. Retomar un chat deja de costar diez minutos.</p><span class="flag">incluye lo dicho por voz</span></div>
+      <div class="cap rv"><span class="c-tag">Dashboard</span><h3>Métricas que hablan de dinero</h3><p>Atención, conversión y ventas — desglosadas por canal de origen. Cada cliente ve únicamente sus datos.</p><span class="flag">aislamiento total por cliente</span></div>
+      <div class="cap rv"><span class="c-tag">App móvil</span><h3>Instalable, sin tiendas</h3><p>ihlia se instala en iPhone y Android desde el navegador. Notificaciones push que abren directo la conversación; configurables: todos los mensajes o solo cuando te necesitan.</p><span class="flag">PWA · push · menos de 1 MB</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RECORRIDO ============ -->
+<section id="recorrido">
+  <div class="wrap">
+    <div class="rv">
+      <div class="eyebrow">Cómo funciona</div>
+      <h2>El recorrido de una venta,<br/>de principio a <em>fin</em>.</h2>
+    </div>
+    <div style="margin-top:52px">
+      <div class="paso rv"><div class="num">1</div><div><h3>El clic <span class="mono-note">anuncio · instagram</span></h3><p>Un cliente ve un anuncio de tu marca y toca "Enviar mensaje". El mensaje llega al webhook de ihlia, que registra el origen: ese anuncio, esa pieza.</p></div></div>
+      <div class="paso rv"><div class="num">2</div><div><h3>La primera respuesta <span class="mono-note">agente · ia</span></h3><p>El agente responde con el tono de tu marca y abre mostrando justo lo que el cliente vio. Si el cliente manda una nota de voz, ihlia la transcribe y el agente la entiende igual.</p></div></div>
+      <div class="paso rv"><div class="num">3</div><div><h3>El equipo, al tanto <span class="mono-note">inbox · push</span></h3><p>Todo se ve en el inbox — web o celular. Si hace falta un humano, llega un push que abre directo esa conversación.</p></div></div>
+      <div class="paso rv"><div class="num">4</div><div><h3>La venta en el chat <span class="mono-note">catálogo · ficha</span></h3><p>El operador (o el agente) envía la ficha del producto: imagen, código y precio. Puede responder por texto o por voz.</p></div></div>
+      <div class="paso rv"><div class="num">5</div><div><h3>El cierre <span class="mono-note">resultado · monto</span></h3><p>Cuando se concreta, la conversación se marca como venta con su monto.</p></div></div>
+      <div class="paso rv"><div class="num">6</div><div><h3>El hilo completo <span class="mono-note">dashboard · origen</span></h3><p>La venta se suma al canal que la originó. Ahora sabes, con nombre y apellido, qué anuncio te generó esa venta — y cuáles no generan ninguna.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HUMANO + IA ============ -->
+<section id="dual">
+  <div class="wrap">
+    <div class="rv" style="text-align:center;max-width:760px;margin:0 auto">
+      <div class="eyebrow" style="justify-content:center"><span style="display:none"></span>El nombre lo dice</div>
+      <h2><em style="color:var(--oro-bright)">i</em>nteligencia <em style="color:var(--oro-bright)">h</em>umana + <em>i</em>nteligencia <em>a</em>rtificial</h2>
+      <p class="lede" style="margin:0 auto">Personas y máquina trabajando sobre el mismo hilo. Ninguna sustituye a la otra: la IA absorbe el volumen; tu equipo, el criterio que cierra.</p>
+    </div>
+    <div class="dual-grid rv">
+      <div class="dual-col ia">
+        <span class="d-tag">— la ia</span>
+        <h3>Absorbe el volumen.</h3>
+        <p>Un agente que no improvisa: cada respuesta se construye con el contexto de tu negocio.</p>
+        <ul>
+          <li><b>Sabe de dónde viene</b> cada cliente y qué anuncio lo trajo.</li>
+          <li><b>Recuerda el historial</b> y resume la conversación en segundos.</li>
+          <li><b>Entiende notas de voz</b> — las transcribe y responde.</li>
+          <li><b>Habla como tu marca</b>: tono, reglas y límites configurables.</li>
+        </ul>
+      </div>
+      <div class="dual-col humano">
+        <span class="d-tag">— tu equipo</span>
+        <h3>El criterio que cierra.</h3>
+        <p>El operador entra cuando importa, con toda la información servida.</p>
+        <ul>
+          <li><b>Toma la conversación</b> en el momento que quiera.</li>
+          <li><b>Aprueba borradores</b> de la IA antes de que salgan, si así lo prefiere.</li>
+          <li><b>Recibe un push</b> solo cuando de verdad lo necesitan.</li>
+          <li><b>Cierra la venta</b> y la marca con su monto.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="modes rv">
+      <span class="mode"><b>auto</b> · la IA responde sola</span>
+      <span class="mode"><b>borrador</b> · la IA propone, tú apruebas</span>
+      <span class="mode"><b>humano</b> · tu equipo al frente</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PARA QUIÉN ============ -->
+<section id="paraquien">
+  <div class="wrap">
+    <div class="rv">
+      <div class="eyebrow">Para quién</div>
+      <h2>Hecha para conversaciones que <em>venden</em>.</h2>
+      <p class="lede">Negocios donde el lead cuesta, la venta es consultiva y cada seguimiento vale dinero.</p>
+    </div>
+    <div class="icp rv">
+      <b>El perfil ideal:</b> empresas que quieren <b>trazabilidad</b> en sus ventas conversacionales:
+      saber qué se habla y con quién, de dónde vino cada cliente y cómo se cerró.
+      Micro, pequeña o grande — si tus ventas viven en WhatsApp, este es su centro.
+    </div>
+  </div>
+</section>
+
+<!-- ============ POR QUÉ IHLIA ============ -->
+<section id="porque" style="padding-top:0">
+  <div class="wrap">
+    <div class="rv">
+      <div class="eyebrow">Por qué ihlia</div>
+      <h2>Y no un CRM de WhatsApp <em>genérico</em>.</h2>
+    </div>
+    <div class="porque">
+      <div class="pq rv"><div class="tick">✓</div><p><b>Cierra el ciclo del retorno publicitario.</b>No solo atiende y dispara campañas: conecta el anuncio con la venta. La mayoría no lo hace.</p></div>
+      <div class="pq rv"><div class="tick">✓</div><p><b>IA con contexto de negocio, no un bot.</b>Sabe de dónde viene el cliente y qué se le ofreció antes de escribir la primera palabra.</p></div>
+      <div class="pq rv"><div class="tick">✓</div><p><b>Entiende notas de voz.</b>Clave en mercados donde los clientes hablan más de lo que escriben.</p></div>
+      <div class="pq rv"><div class="tick">✓</div><p><b>Cloud API directa, sin intermediarios.</b>Las conversaciones se pagan a precio de Meta, sin sobreprecio de proveedor, y el dato es tuyo.</p></div>
+      <div class="pq rv"><div class="tick">✓</div><p><b>Todo-en-uno de verdad.</b>Inbox, IA, catálogo, campañas, plantillas, formularios, atribución y app móvil — sin saltar entre herramientas.</p></div>
+      <div class="pq rv"><div class="tick">✓</div><p><b>Tus datos, aislados.</b>Cada cliente opera con su propia base de datos, su WhatsApp y sus usuarios. Aislamiento total.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section id="preguntas" style="padding-top:0">
+  <div class="wrap">
+    <div class="rv">
+      <div class="eyebrow">Preguntas frecuentes</div>
+      <h2>Lo que nos preguntan <em>antes de empezar</em>.</h2>
+    </div>
+    <div class="faq rv">
+      <details>
+        <summary>¿Puedo usar mi número de WhatsApp de siempre?</summary>
+        <div class="ans">Sí. Si hoy lo usas en la app del celular, te acompañamos a migrarlo a la API de WhatsApp Business sin perder mensajes — es un requisito de Meta: el número no puede vivir en los dos lados a la vez. También puedes estrenar un número dedicado.</div>
+      </details>
+      <details>
+        <summary>¿Qué necesito para arrancar?</summary>
+        <div class="ans">Cuatro cosas: tu identidad de marca (logo, colores, tono), tu número de WhatsApp, acceso a tu Meta Business Manager (por roles, sin contraseñas — revocable cuando quieras) y tu catálogo en CSV o Meta Commerce. Con eso configuramos tu plataforma y hacemos una prueba completa antes de entregarte.</div>
+      </details>
+      <details>
+        <summary>¿Cuánto cuestan las conversaciones de WhatsApp?</summary>
+        <div class="ans">Lo que cobra Meta, sin sobreprecio nuestro. ihlia corre directo sobre la Cloud API oficial, así que el costo por conversación es el tarifario de Meta para tu país, transparente y sin margen de intermediario.</div>
+      </details>
+      <details>
+        <summary>¿La IA va a contestar cosas que no debe?</summary>
+        <div class="ans">El agente opera con reglas y tono definidos por ti (por ejemplo: no ofrecer descuentos, siempre proponer cita) y en tres modos: automático, borrador con aprobación de tu equipo, o completamente humano. Además escala a una persona cuando el cliente lo pide o cuando no puede resolver.</div>
+      </details>
+      <details>
+        <summary>¿Necesito descargar una app?</summary>
+        <div class="ans">No hay App Store ni Google Play de por medio: ihlia se instala desde el navegador en iPhone (iOS 16.4+) y Android en menos de un minuto, con ícono propio y notificaciones push. Pesa menos de 1 MB y se actualiza sola.</div>
+      </details>
+      <details>
+        <summary>¿Mis datos se mezclan con los de otros clientes?</summary>
+        <div class="ans">No. Cada cliente opera de forma aislada: su propia base de datos, su WhatsApp, sus usuarios y su catálogo. Nadie más ve tu operación.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA FINAL ============ -->
+<section id="contacto">
+  <div class="wrap">
+    <svg class="cta-thread" viewBox="0 0 420 70" aria-hidden="true">
+      <path d="M 8 50 C 60 10, 110 62, 160 38 S 260 8, 310 44 S 390 30, 414 22" />
+    </svg>
+    <div class="eyebrow">Conversemos</div>
+    <h2>Toma el <em style="color:var(--oro-bright)">hilo</em>.</h2>
+    <p class="lede">
+      Cuéntanos de tu negocio y te mostramos ihlia funcionando con tu propio caso:
+      tu catálogo, tu tono, tus anuncios. La demo es una conversación — por WhatsApp, claro.
+    </p>
+    <div class="hero-ctas" style="justify-content:center">
+      <a class="btn btn-gold" href="https://wa.me/5218127242154?text=Hola%2C%20quiero%20una%20demo%20de%20ihlia" target="_blank" rel="noopener">Escribirnos por WhatsApp →</a>
+      <a class="btn btn-ghost" href="mailto:contacto@xp3.com.mx?subject=Demo%20de%20ihlia">contacto@xp3.com.mx</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap foot">
+    <img src="ihlia_logo_v3_borla_punto_ia.png" alt="ihlia" />
+    <span>inteligencia humana + IA</span>
+    <span class="sep">·</span>
+    <span>una solución de <a href="https://www.xp3.com.mx/" target="_blank" rel="noopener" style="color:var(--ink-mute)">XP3 Hub Marketing Digital</a></span>
+    <div class="right">
+      <span>MX · LATAM</span>
+      <span>© 2026 XP3</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Reveal on scroll
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('on'); io.unobserve(e.target);} });
+  },{threshold:.12});
+  document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+  // Hilo del CTA: se dibuja al entrar en vista
+  const ctaThread = document.querySelector('.cta-thread');
+  if(ctaThread){
+    const io2 = new IntersectionObserver((es)=>{
+      es.forEach(e=>{ if(e.isIntersecting){ ctaThread.classList.add('on'); io2.disconnect(); } });
+    },{threshold:.4});
+    io2.observe(ctaThread);
+  }
+</script>
+<script>
+  (function(){
+    const cv = document.getElementById('hilosCanvas');
+    if(!cv) return;
+    const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const ctx = cv.getContext('2d');
+    let W,H;
+    function size(){
+      const dpr = Math.min(devicePixelRatio||1, 2);
+      const r = cv.parentElement.getBoundingClientRect();
+      W = r.width; H = r.height;
+      cv.width = W*dpr; cv.height = H*dpr;
+      ctx.setTransform(dpr,0,0,dpr,0,0);
+    }
+    size(); addEventListener('resize', size);
+
+    const N = Math.max(22, Math.min(48, Math.floor(W/28)));
+    const pts = Array.from({length:N}, (_,i)=>({
+      x: Math.random()*W, y: Math.random()*H,
+      vx: (Math.random()-.5)*.22, vy: (Math.random()-.5)*.22,
+      r: 1 + Math.random()*1.5,
+      ph: Math.random()*Math.PI*2,
+      bubble: i % 7 === 0
+    }));
+    const LINK = 150;
+
+    function bubble(p, glow){
+      ctx.strokeStyle = 'rgba(217,168,62,'+(0.35+0.4*glow)+')';
+      ctx.lineWidth = 1;
+      const w=13,h=9,x=p.x-w/2,y=p.y-h/2;
+      ctx.beginPath();
+      ctx.roundRect(x,y,w,h,3);
+      ctx.moveTo(x+3.5,y+h); ctx.lineTo(x+2,y+h+4); ctx.lineTo(x+6.5,y+h);
+      ctx.stroke();
+    }
+
+    function step(t){
+      ctx.clearRect(0,0,W,H);
+      /* hilos: curvas con caída, como hebra floja */
+      for(let i=0;i<N;i++) for(let j=i+1;j<N;j++){
+        const a=pts[i], b=pts[j];
+        const dx=a.x-b.x, dy=a.y-b.y, d=Math.hypot(dx,dy);
+        if(d < LINK){
+          const o = (1 - d/LINK)*.32;
+          ctx.strokeStyle = 'rgba(217,168,62,'+o+')';
+          ctx.lineWidth = .7;
+          const mx=(a.x+b.x)/2, my=(a.y+b.y)/2 + d*.16;
+          ctx.beginPath();
+          ctx.moveTo(a.x,a.y);
+          ctx.quadraticCurveTo(mx,my,b.x,b.y);
+          ctx.stroke();
+        }
+      }
+      /* nodos: conversaciones (puntos que titilan + burbujas ocasionales) */
+      for(const p of pts){
+        if(!reduceMotion){
+          p.x+=p.vx; p.y+=p.vy;
+          if(p.x<-14)p.x=W+14; if(p.x>W+14)p.x=-14;
+          if(p.y<-14)p.y=H+14; if(p.y>H+14)p.y=-14;
+        }
+        const tw = .5 + .5*Math.sin(t/900 + p.ph);
+        if(p.bubble){ bubble(p, tw); }
+        else{
+          ctx.fillStyle = 'rgba(241,211,134,'+(.3+.5*tw)+')';
+          ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,7); ctx.fill();
+        }
+      }
+      if(!reduceMotion) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  })();
+</script>
+</body>
+</html>
